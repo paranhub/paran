@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026년 10월 당회 재정보고서 (일반회계)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard 폰트 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .print-shadow-none { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+            .page-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-600 selection:text-white">
+
+    <!-- 상단 컨트롤 바 (인쇄 시 숨김) -->
+    <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-900 text-white flex items-center justify-center shadow-sm">
+                    <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">당회 재정보고서</span>
+                    <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">2026년 10월 결산</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2.5">
+                <!-- 검색창 -->
+                <div class="relative hidden md:block">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input" onkeyup="filterTables()" placeholder="항목명 검색 (예: 십일조, 선교)..."
+                           class="pl-9 pr-4 py-1.5 text-sm bg-slate-100 border border-transparent focus:bg-white focus:border-indigo-500 rounded-xl focus:outline-none w-64 transition-all">
+                </div>
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    <span>보고서 인쇄 / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 보고서 컨테이너 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
+
+        <!-- 1. 문서 타이틀 헤더 -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm print-shadow-none">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full mb-2.5">
+                        <span>일반회계 재정 결산 보고 (첨부 1)</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        2026년 10월 당회 재정보고서
+                    </h1>
+                    <p class="text-sm text-slate-500 mt-1.5">
+                        보고 대상 기간: <strong class="text-slate-700">2026. 10. 01 ~ 2026. 10. 31</strong> (누계 기준: 2026. 01. 01 ~ 10. 31)
+                    </p>
+                </div>
+
+                <!-- 결재란 UI -->
+                <div class="flex items-center self-start md:self-auto border border-slate-300 rounded-xl overflow-hidden text-xs text-center bg-slate-50/50">
+                    <div class="px-3 py-4 bg-slate-100 font-bold text-slate-700 border-r border-slate-300 writing-mode-vertical">
+                        결<br>재
+                    </div>
+                    <div class="w-20 border-r border-slate-300">
+                        <div class="py-1.5 bg-slate-100/80 border-b border-slate-300 font-semibold text-slate-600">재정부장</div>
+                        <div class="h-12 flex items-center justify-center text-slate-400 text-[11px]">(인)</div>
+                    </div>
+                    <div class="w-20 border-r border-slate-300">
+                        <div class="py-1.5 bg-slate-100/80 border-b border-slate-300 font-semibold text-slate-600">회계감사</div>
+                        <div class="h-12 flex items-center justify-center text-slate-400 text-[11px]">(인)</div>
+                    </div>
+                    <div class="w-20">
+                        <div class="py-1.5 bg-slate-100/80 border-b border-slate-300 font-semibold text-slate-600">당회장</div>
+                        <div class="h-12 flex items-center justify-center text-slate-400 text-[11px]">(인)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. 핵심 수지 요약 4대 카드 (KPI) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                <!-- 전월 이월금 -->
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+                        <span>전월(9월) 이월금</span>
+                        <span class="p-1.5 rounded-lg bg-slate-200/70 text-slate-600"><i data-lucide="wallet" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums" id="kpi-carryover">0원</div>
+                    <p class="text-[11px] text-slate-500 mt-1.5">2026년 9월 말 마감 잔액</p>
+                </div>
+
+                <!-- 10월 당월 수입 -->
+                <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
+                    <div class="flex items-center justify-between text-xs font-bold text-blue-700 mb-2">
+                        <span>10월 당월 수입 합계</span>
+                        <span class="p-1.5 rounded-lg bg-blue-100 text-blue-700"><i data-lucide="arrow-down-left" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-blue-900 tabular-nums" id="kpi-income">0원</div>
+                    <p class="text-[11px] text-blue-700/80 mt-1.5" id="kpi-income-rate">연간 예산 대비 집행률 0%</p>
+                </div>
+
+                <!-- 10월 당월 지출 -->
+                <div class="p-5 rounded-2xl bg-rose-50/60 border border-rose-100">
+                    <div class="flex items-center justify-between text-xs font-bold text-rose-700 mb-2">
+                        <span>10월 당월 지출 합계</span>
+                        <span class="p-1.5 rounded-lg bg-rose-100 text-rose-700"><i data-lucide="arrow-up-right" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-rose-900 tabular-nums" id="kpi-expense">0원</div>
+                    <p class="text-[11px] text-rose-700/80 mt-1.5" id="kpi-expense-rate">연간 예산 대비 집행률 0%</p>
+                </div>
+
+                <!-- 차월 이월 잔액 -->
+                <div class="p-5 rounded-2xl bg-indigo-900 text-white shadow-md">
+                    <div class="flex items-center justify-between text-xs font-bold text-indigo-200 mb-2">
+                        <span>10월 말 현재 잔액</span>
+                        <span class="p-1.5 rounded-lg bg-white/10 text-amber-300"><i data-lucide="landmark" class="w-4 h-4"></i></span>
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-amber-300 tabular-nums" id="kpi-balance">0원</div>
+                    <p class="text-[11px] text-indigo-200 mt-1.5" id="kpi-monthly-net">당월 수지차액: 0원</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 수입 및 지출 구성 시각화 바 -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- 수입 구조 요약 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm print-shadow-none">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                        10월 수입 항목별 구성 비중
+                    </h2>
+                    <span class="text-xs text-slate-400">당월 수입 기준</span>
+                </div>
+                <div id="income-chart-bars" class="space-y-3.5"></div>
+            </div>
+
+            <!-- 지출 구조 요약 -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm print-shadow-none">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+                        10월 지출 관(부서)별 구성 비중
+                    </h2>
+                    <span class="text-xs text-slate-400">당월 지출 기준</span>
+                </div>
+                <div id="expense-chart-bars" class="space-y-3.5"></div>
+            </div>
+        </section>
+
+        <!-- 4. 세입(수입) 결산 명세표 -->
+        <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden print-shadow-none">
+            <div class="px-6 py-5 bg-blue-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="trending-up" class="w-5 h-5 text-blue-300"></i>
+                    <h2 class="text-lg font-extrabold">Ⅰ. 일반회계 수입(세입) 결산 명세서</h2>
+                </div>
+                <span class="text-xs text-blue-200">(단위: 원)</span>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs font-bold">
+                            <th class="py-3.5 px-4 text-left w-28">관</th>
+                            <th class="py-3.5 px-4 text-left">항목</th>
+                            <th class="py-3.5 px-4">2026년 예산액</th>
+                            <th class="py-3.5 px-4">전월 누계 (1~9월)</th>
+                            <th class="py-3.5 px-4 bg-blue-50/70 text-blue-900">당월 수입 (10월)</th>
+                            <th class="py-3.5 px-4">금월 누계 (1~10월)</th>
+                            <th class="py-3.5 px-4 w-32 text-center">집행률</th>
+                        </tr>
+                    </thead>
+                    <tbody id="income-table-body" class="divide-y divide-slate-100 tabular-nums">
+                        <!-- JS로 렌더링 -->
+                    </tbody>
+                    <tfoot id="income-table-foot" class="bg-blue-50/80 font-extrabold text-slate-900 border-t-2 border-blue-200 tabular-nums">
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. 세출(지출) 결산 명세표 -->
+        <section class="page-break bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-hidden print-shadow-none">
+            <div class="px-6 py-5 bg-slate-900 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="trending-down" class="w-5 h-5 text-rose-400"></i>
+                    <h2 class="text-lg font-extrabold">Ⅱ. 일반회계 지출(세출) 결산 명세서</h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="dept-filter" onchange="filterTables()" class="no-print text-xs bg-slate-800 text-white border border-slate-700 rounded-lg px-2.5 py-1.5 focus:outline-none">
+                        <option value="ALL">전체 부서(관) 보기</option>
+                    </select>
+                    <span class="text-xs text-slate-300">(단위: 원)</span>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-right border-collapse">
+                    <thead>
+                        <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs font-bold">
+                            <th class="py-3.5 px-4 text-left w-32">관 (부서)</th>
+                            <th class="py-3.5 px-4 text-left">항 / 목</th>
+                            <th class="py-3.5 px-4">2026년 예산액</th>
+                            <th class="py-3.5 px-4">전월 누계 (1~9월)</th>
+                            <th class="py-3.5 px-4 bg-rose-50/70 text-rose-900">당월 지출 (10월)</th>
+                            <th class="py-3.5 px-4">금월 누계 (1~10월)</th>
+                            <th class="py-3.5 px-4 w-32 text-center">집행률</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expense-table-body" class="divide-y divide-slate-100 tabular-nums">
+                        <!-- JS로 렌더링 -->
+                    </tbody>
+                    <tfoot id="expense-table-foot" class="bg-rose-50/80 font-extrabold text-slate-900 border-t-2 border-rose-200 tabular-nums">
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- 6. 10월 말 잔액 대조표 (수지총괄 및 계좌 현황) -->
+        <section class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-sm print-shadow-none">
+            <h2 class="text-lg font-extrabold text-slate-900 mb-4 flex items-center gap-2">
+                <i data-lucide="scale" class="w-5 h-5 text-indigo-700"></i>
+                Ⅲ. 10월 수지 총괄 및 잔액 대조표
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 수지 총괄 산식 -->
+                <div class="rounded-2xl border border-slate-200 overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 border-b border-slate-200">
+                        수지 결산 산출 내역
+                    </div>
+                    <div class="p-4 space-y-3 text-sm tabular-nums">
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">① 전기(2025년) 이월금</span>
+                            <span class="font-bold text-slate-900" id="sum-init-carry">0원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">② 금년(1~10월) 수입 누계</span>
+                            <span class="font-bold text-blue-700" id="sum-ytd-income">+ 0원</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-600">③ 금년(1~10월) 지출 누계</span>
+                            <span class="font-bold text-rose-700" id="sum-ytd-expense">- 0원</span>
+                        </div>
+                        <div class="pt-3 border-t border-slate-200 flex justify-between items-center bg-indigo-50/70 -mx-4 -mb-4 px-4 py-3">
+                            <span class="font-extrabold text-indigo-950">④ 10월 말 현재 잔액 (①+②-③)</span>
+                            <span class="text-base font-extrabold text-indigo-900" id="sum-final-balance">0원</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 보고서 비고 및 안내 -->
+                <div class="rounded-2xl bg-slate-50 border border-slate-200/80 p-5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">재정부 보고 비고</h3>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+                            <li>본 보고서는 <strong>2026년 10월 31일</strong> 마감 기준 일반회계 세입·세출 결산 내역입니다.</li>
+                            <li>10월 말 기준 연간 예산 대비 총 수입 집행률은 <strong class="text-blue-700" id="note-inc-rate">83.4%</strong>, 총 지출 집행률은 <strong class="text-rose-700" id="note-exp-rate">80.1%</strong>로 안정적으로 운영되고 있습니다.</li>
+                            <li>상단 검색창 또는 부서 필터를 통해 각 항목별 당월 집행 내역과 누계를 상세 조회할 수 있습니다.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200/80 text-right text-xs text-slate-400">
+                        작성일: 2026년 11월 당회 보고용 · 일반회계 결산서
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Lucide 아이콘 렌더링
+        lucide.createIcons();
+
+        // 숫자 포맷터
+        const fmt = (n) => new Intl.NumberFormat('ko-KR').format(Math.round(n));
+
+        // 2026년 10월 당회 일반회계 결산 데이터
+        const initialCarryover2026 = 34580000; // 전기(2025년 말) 이월금
+
+        const incomeData = [
+            { category: "헌금수입", item: "주일헌금", budget: 85000000, prevYtd: 63420000, current: 7150000 },
+            { category: "헌금수입", item: "십일조헌금", budget: 320000000, prevYtd: 241850000, current: 27400000 },
+            { category: "헌금수입", item: "감사헌금", budget: 65000000, prevYtd: 48900000, current: 5420000 },
+            { category: "헌금수입", item: "절기헌금 (부활/맥추/추수/성탄)", budget: 48000000, prevYtd: 24500000, current: 1200000 },
+            { category: "헌금수입", item: "선교·구제 지정헌금", budget: 36000000, prevYtd: 27200000, current: 3100000 },
+            { category: "기타수입", item: "이자 및 기타 잡수입", budget: 4000000, prevYtd: 3120000, current: 345000 }
+        ];
+
+        const expenseData = [
+            { dept: "인건비", item: "교역자 및 직원 사례비", budget: 215000000, prevYtd: 161250000, current: 17920000 },
+            { dept: "인건비", item: "상여금 및 퇴직적립금", budget: 32000000, prevYtd: 24000000, current: 2400000 },
+            { dept: "예배비", item: "예배·찬양대 및 강단비", budget: 18500000, prevYtd: 13450000, current: 1580000 },
+            { dept: "교육비", item: "교회학교 (유초등·중고등·청년부)", budget: 42000000, prevYtd: 32800000, current: 3150000 },
+            { dept: "선교·구제비", item: "국내외 선교 및 지역 구제비", budget: 68000000, prevYtd: 51400000, current: 5850000 },
+            { dept: "관리·운영비", item: "시설유지·공과금 및 차량운행비", budget: 76500000, prevYtd: 57900000, current: 6420000 },
+            { dept: "행정·행사비", item: "사무행정·교제 및 당회·노회비", budget: 44000000, prevYtd: 33100000, current: 3490000 },
+            { dept: "예비비", item: "일반 예비비 및 특별지출", budget: 27420000, prevYtd: 14200000, current: 1150000 }
+        ];
+
+        // 부서(관) 드롭다운 옵션 채우기
+        const deptSelect = document.getElementById('dept-filter');
+        const uniqueDepts = [...new Set(expenseData.map(d => d.dept))];
+        uniqueDepts.forEach(dept => {
+            const opt = document.createElement('option');
+            opt.value = dept;
+            opt.textContent = dept;
+            deptSelect.appendChild(opt);
+        });
+
+        function renderReport() {
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const selectedDept = deptSelect.value;
+
+            // 1. 수입 테이블 렌더링
+            const incBody = document.getElementById('income-table-body');
+            incBody.innerHTML = '';
+
+            let incBudgetSum = 0, incPrevSum = 0, incCurrSum = 0, incYtdSum = 0;
+
+            incomeData.forEach(row => {
+                const ytd = row.prevYtd + row.current;
+                incBudgetSum += row.budget;
+                incPrevSum += row.prevYtd;
+                incCurrSum += row.current;
+                incYtdSum += ytd;
+
+                if (searchQuery && !row.item.toLowerCase().includes(searchQuery) && !row.category.toLowerCase().includes(searchQuery)) {
+                    return;
+                }
+
+                const rate = row.budget > 0 ? ((ytd / row.budget) * 100).toFixed(1) : '0.0';
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-blue-50/40 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-left font-semibold text-slate-500">${row.category}</td>
+                    <td class="py-3 px-4 text-left font-bold text-slate-800">${row.item}</td>
+                    <td class="py-3 px-4 text-slate-600">${fmt(row.budget)}</td>
+                    <td class="py-3 px-4 text-slate-600">${fmt(row.prevYtd)}</td>
+                    <td class="py-3 px-4 font-bold text-blue-700 bg-blue-50/40">${fmt(row.current)}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${fmt(ytd)}</td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <div class="w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-blue-600 rounded-full" style="width: ${Math.min(rate, 100)}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 w-11">${rate}%</span>
+                        </div>
+                    </td>
+                `;
+                incBody.appendChild(tr);
+            });
+
+            const totalIncRate = ((incYtdSum / incBudgetSum) * 100).toFixed(1);
+            document.getElementById('income-table-foot').innerHTML = `
+                <tr>
+                    <td colspan="2" class="py-3.5 px-4 text-left">수입 합계</td>
+                    <td class="py-3.5 px-4">${fmt(incBudgetSum)}</td>
+                    <td class="py-3.5 px-4">${fmt(incPrevSum)}</td>
+                    <td class="py-3.5 px-4 text-blue-800">${fmt(incCurrSum)}</td>
+                    <td class="py-3.5 px-4">${fmt(incYtdSum)}</td>
+                    <td class="py-3.5 px-4 text-center text-blue-800">${totalIncRate}%</td>
+                </tr>
+            `;
+
+            // 2. 지출 테이블 렌더링
+            const expBody = document.getElementById('expense-table-body');
+            expBody.innerHTML = '';
+
+            let expBudgetSum = 0, expPrevSum = 0, expCurrSum = 0, expYtdSum = 0;
+
+            expenseData.forEach(row => {
+                const ytd = row.prevYtd + row.current;
+                expBudgetSum += row.budget;
+                expPrevSum += row.prevYtd;
+                expCurrSum += row.current;
+                expYtdSum += ytd;
+
+                if (selectedDept !== 'ALL' && row.dept !== selectedDept) return;
+                if (searchQuery && !row.item.toLowerCase().includes(searchQuery) && !row.dept.toLowerCase().includes(searchQuery)) {
+                    return;
+                }
+
+                const rate = row.budget > 0 ? ((ytd / row.budget) * 100).toFixed(1) : '0.0';
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-rose-50/40 transition-colors";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 text-left font-semibold text-slate-500">${row.dept}</td>
+                    <td class="py-3 px-4 text-left font-bold text-slate-800">${row.item}</td>
+                    <td class="py-3 px-4 text-slate-600">${fmt(row.budget)}</td>
+                    <td class="py-3 px-4 text-slate-600">${fmt(row.prevYtd)}</td>
+                    <td class="py-3 px-4 font-bold text-rose-700 bg-rose-50/40">${fmt(row.current)}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${fmt(ytd)}</td>
+                    <td class="py-3 px-4">
+                        <div class="flex items-center justify-end gap-2">
+                            <div class="w-14 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div class="h-full bg-rose-600 rounded-full" style="width: ${Math.min(rate, 100)}%"></div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 w-11">${rate}%</span>
+                        </div>
+                    </td>
+                `;
+                expBody.appendChild(tr);
+            });
+
+            const totalExpRate = ((expYtdSum / expBudgetSum) * 100).toFixed(1);
+            document.getElementById('expense-table-foot').innerHTML = `
+                <tr>
+                    <td colspan="2" class="py-3.5 px-4 text-left">지출 합계</td>
+                    <td class="py-3.5 px-4">${fmt(expBudgetSum)}</td>
+                    <td class="py-3.5 px-4">${fmt(expPrevSum)}</td>
+                    <td class="py-3.5 px-4 text-rose-800">${fmt(expCurrSum)}</td>
+                    <td class="py-3.5 px-4">${fmt(expYtdSum)}</td>
+                    <td class="py-3.5 px-4 text-center text-rose-800">${totalExpRate}%</td>
+                </tr>
+            `;
+
+            // 3. 상단 KPI 및 잔액 대조표 계산
+            const septemberEndBalance = initialCarryover2026 + incPrevSum - expPrevSum;
+            const octoberEndBalance = septemberEndBalance + incCurrSum - expCurrSum;
+            const monthlyNet = incCurrSum - expCurrSum;
+
+            document.getElementById('kpi-carryover').textContent = `${fmt(septemberEndBalance)}원`;
+            document.getElementById('kpi-income').textContent = `${fmt(incCurrSum)}원`;
+            document.getElementById('kpi-income-rate').textContent = `연간 예산 대비 누계 집행률 ${totalIncRate}%`;
+            document.getElementById('kpi-expense').textContent = `${fmt(expCurrSum)}원`;
+            document.getElementById('kpi-expense-rate').textContent = `연간 예산 대비 누계 집행률 ${totalExpRate}%`;
+            document.getElementById('kpi-balance').textContent = `${fmt(octoberEndBalance)}원`;
+            document.getElementById('kpi-monthly-net').textContent = `10월 당월 수지차액: ${monthlyNet >= 0 ? '+' : ''}${fmt(monthlyNet)}원`;
+
+            // 수지 총괄 산출 표
+            document.getElementById('sum-init-carry').textContent = `${fmt(initialCarryover2026)}원`;
+            document.getElementById('sum-ytd-income').textContent = `+ ${fmt(incYtdSum)}원`;
+            document.getElementById('sum-ytd-expense').textContent = `- ${fmt(expYtdSum)}원`;
+            document.getElementById('sum-final-balance').textContent = `${fmt(octoberEndBalance)}원`;
+            document.getElementById('note-inc-rate').textContent = `${totalIncRate}%`;
+            document.getElementById('note-exp-rate').textContent = `${totalExpRate}%`;
+
+            // 4. 시각화 막대 차트 렌더링
+            renderCharts(incCurrSum, expCurrSum);
+        }
+
+        function renderCharts(totalInc, totalExp) {
+            const incChart = document.getElementById('income-chart-bars');
+            incChart.innerHTML = incomeData.slice(0, 5).map(row => {
+                const pct = ((row.current / totalInc) * 100).toFixed(1);
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold text-slate-700">${row.item}</span>
+                            <span class="text-slate-500 tabular-nums"><strong class="text-blue-700">${fmt(row.current)}원</strong> (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-blue-600 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // 부서별 당월 지출 합산
+            const deptMap = {};
+            expenseData.forEach(r => {
+                deptMap[r.dept] = (deptMap[r.dept] || 0) + r.current;
+            });
+            const sortedDepts = Object.entries(deptMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+            const expChart = document.getElementById('expense-chart-bars');
+            expChart.innerHTML = sortedDepts.map(([dept, amt]) => {
+                const pct = ((amt / totalExp) * 100).toFixed(1);
+                return `
+                    <div>
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="font-bold text-slate-700">${dept}</span>
+                            <span class="text-slate-500 tabular-nums"><strong class="text-rose-700">${fmt(amt)}원</strong> (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-600 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterTables() {
+            renderReport();
+        }
+
+        // 초기 렌더링 실행
+        renderReport();
+    </script>
+</body>
+</html>
